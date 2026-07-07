@@ -1,0 +1,52 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+<header class="cabecalho">
+  <a href="/" class="logo-link">
+    <img src="/img/logo-2d-imports.jpg" alt="2D-Imports" width="60" />
+    <span class="nome-marca">2D-IMPORTS</span>
+  </a>
+  <nav>
+    <a href="/">Início</a>
+    <a href="/catalogo">Catálogo</a>
+    <a href="/contato">Contato</a>
+  </nav>
+</header>
+<WhatsAppButton />
+
+<style>
+  .cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .logo-link img {
+    border-radius: 8px;
+  }
+  .nome-marca {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-dourado);
+    -webkit-text-stroke: 0.5px white;
+    font-size: 1.25rem;
+  }
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+  nav a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav a:hover {
+    color: var(--cor-dourado);
+  }
+</style>
