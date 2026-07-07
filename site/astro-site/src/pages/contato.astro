@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contato">
+  <section class="contato">
+    <h1>Fala com a gente</h1>
+    <a href="https://wa.me/5561996239275" class="btn-cta btn-whatsapp" target="_blank" rel="noopener noreferrer">
+      Chamar no WhatsApp
+    </a>
+    <div class="info-contato">
+      <p><strong>Instagram:</strong> <a href="https://www.instagram.com/imports2d" target="_blank" rel="noopener noreferrer">@imports2d</a></p>
+      <p><strong>Loja física:</strong> Riacho Fundo 2 - DF</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contato {
+    text-align: center;
+    padding: 4rem 1.5rem;
+  }
+  .btn-whatsapp {
+    font-size: 1.1rem;
+    margin: 1.5rem 0;
+  }
+  .info-contato {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+  }
+  .info-contato a {
+    color: var(--cor-dourado);
+  }
+</style>
