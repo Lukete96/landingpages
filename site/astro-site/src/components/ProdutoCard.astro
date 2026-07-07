@@ -1,0 +1,81 @@
+---
+interface Props {
+  nome: string;
+  categoria: 'camiseta' | 'blusa' | 'camisa-time';
+  preco: number;
+  imagem: string;
+}
+const { nome, categoria, preco, imagem } = Astro.props;
+
+const rotulos: Record<string, string> = {
+  'camiseta': 'Camiseta',
+  'blusa': 'Blusa',
+  'camisa-time': 'Camisa de time',
+};
+
+const precoFormatado = preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+---
+<article class="card-produto">
+  {imagem ? (
+    <img src={imagem} alt={nome} class="imagem-produto" />
+  ) : (
+    <div class="placeholder-produto">
+      <span class="icone-camiseta">👕</span>
+      <span>Foto em breve</span>
+    </div>
+  )}
+  <div class="info-produto">
+    <span class="categoria-produto">{rotulos[categoria]}</span>
+    <h3>{nome}</h3>
+    <p class="preco-produto">{precoFormatado}</p>
+  </div>
+</article>
+
+<style>
+  .card-produto {
+    background: #0a0a0a;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .imagem-produto {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .placeholder-produto {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #000 0%, #2a2200 100%);
+    color: var(--cor-dourado);
+    font-weight: 600;
+  }
+  .icone-camiseta {
+    font-size: 2.5rem;
+  }
+  .info-produto {
+    padding: 1rem;
+  }
+  .categoria-produto {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--cor-dourado-claro);
+    letter-spacing: 0.05em;
+  }
+  .info-produto h3 {
+    margin: 0.25rem 0;
+    font-size: 1.1rem;
+    -webkit-text-stroke: 0.4px white;
+  }
+  .preco-produto {
+    color: var(--cor-texto);
+    font-weight: 700;
+    margin: 0;
+  }
+</style>
