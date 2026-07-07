@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import ProdutoCard from '../components/ProdutoCard.astro';
+import { getCollection } from 'astro:content';
+
+const todosProdutos = await getCollection('produtos');
+---
+<Base title="Catálogo">
+  <section class="catalogo">
+    <h1>Catálogo</h1>
+    <div class="grade-produtos">
+      {todosProdutos.map((produto) => (
+        <ProdutoCard
+          nome={produto.data.nome}
+          categoria={produto.data.categoria}
+          preco={produto.data.preco}
+          imagem={produto.data.imagem}
+        />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .catalogo {
+    padding: 3rem 1.5rem 4rem;
+  }
+  .catalogo h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+</style>
