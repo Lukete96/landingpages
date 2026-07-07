@@ -1,7 +1,68 @@
 ---
+import Base from '../layouts/Base.astro';
+import ProdutoCard from '../components/ProdutoCard.astro';
+import { getCollection } from 'astro:content';
+
+const todosProdutos = await getCollection('produtos');
+const destaques = todosProdutos.slice(0, 4);
 ---
-<html>
-  <body>
-    <p>2D-Imports — em construção</p>
-  </body>
-</html>
+<Base title="Início">
+  <section class="hero">
+    <img src="/img/logo-2d-imports.jpg" alt="2D-Imports" width="160" />
+    <h1>Roupa que carrega notoriedade</h1>
+    <p>Camisetas, blusas e camisas de time com estampa que ninguém mais tem.</p>
+    <div class="cta-hero">
+      <a href="/catalogo" class="btn-cta">Ver catálogo</a>
+      <a href="https://wa.me/5561996239275" class="btn-cta btn-cta-secundario" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="destaques">
+    <h2>Destaques</h2>
+    <div class="grade-produtos">
+      {destaques.map((produto) => (
+        <ProdutoCard
+          nome={produto.data.nome}
+          categoria={produto.data.categoria}
+          preco={produto.data.preco}
+          imagem={produto.data.imagem}
+        />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 4rem 1.5rem;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+  }
+  .hero p {
+    max-width: 32rem;
+    margin: 0 auto 2rem;
+  }
+  .cta-hero {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .destaques {
+    padding: 2rem 1.5rem 4rem;
+  }
+  .destaques h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+</style>
