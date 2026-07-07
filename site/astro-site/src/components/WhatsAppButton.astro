@@ -1,0 +1,25 @@
+---
+const numero = "5561996239275";
+const mensagem = "Salve! Vim pelo site da 2D-Imports e quero saber mais";
+const link = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+---
+<a href={link} class="whatsapp-flutuante" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp">
+  WhatsApp
+</a>
+
+<style>
+  .whatsapp-flutuante {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--cor-dourado);
+    color: #000;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.6);
+    z-index: 50;
+  }
+</style>
