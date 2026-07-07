@@ -1,0 +1,49 @@
+:root {
+  --cor-fundo: #000000;
+  --cor-dourado: #D4AF37;
+  --cor-dourado-claro: #F4D160;
+  --cor-texto: #FFFFFF;
+  --fonte-titulo: 'Anton', sans-serif;
+  --fonte-corpo: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-corpo);
+}
+
+h1, h2, h3, .titulo-graffiti {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-dourado);
+  -webkit-text-stroke: 1px white;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+  letter-spacing: 0.02em;
+}
+
+.btn-cta {
+  display: inline-block;
+  background: var(--cor-dourado);
+  color: #000;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.btn-cta:hover {
+  transform: scale(1.05);
+}
+
+.btn-cta-secundario {
+  background: transparent;
+  border: 2px solid var(--cor-dourado);
+  color: var(--cor-dourado);
+}
